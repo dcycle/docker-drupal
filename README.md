@@ -29,7 +29,7 @@ This project is based on [the "official" Drupal Docker image](https://hub.docker
 
 This causes various issues with downstream projects which depend on the dcycle/drupal image; it has therefore been decided that for the dcycle/drupal, Drupal would remain in /var/www/html, rather than be in /opt/drupal.
 
-Thus, in ./Dockerfile-10-php-alpine, [code was added to completely remove /opt/drupal and /var/www/html, and reinstall with our own composer.json files at ./docker-resources/*/composer.json](https://github.com/dcycle/docker-drupal/pull/13).
+Thus, in ./Dockerfile-11, [code was added to completely remove /opt/drupal and /var/www/html, and reinstall with our own composer.json files at ./docker-resources/*/composer.json](https://github.com/dcycle/docker-drupal/pull/13).
 
 Docker tags
 -----

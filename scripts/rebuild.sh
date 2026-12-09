@@ -36,7 +36,7 @@ docker login -u"$DOCKERHUBUSER" -p"$DOCKERHUBPASS"
 # Rebuild the entire thing because there may be security updates
 # since the last build.
 
-source ./scripts/lib/rebuild-version-multiarch.sh 11 11-php8.3-fpm-alpine3.20 linux/amd64,linux/arm64/v8
-source ./scripts/lib/rebuild-version-multiarch.sh 11-dev 11-php8.3-fpm-alpine3.20 linux/amd64,linux/arm64/v8
-source ./scripts/lib/rebuild-version-multiarch.sh 12 12.0.0-rc1-php8.5-fpm-alpine3.24 linux/amd64,linux/arm64/v8
-source ./scripts/lib/rebuild-version-multiarch.sh 12-dev 12.0.0-rc1-php8.5-fpm-alpine3.24 linux/amd64,linux/arm64/v8
+source ./scripts/lib/rebuild-version-multiarch.sh 11 11-fpm-alpine linux/amd64,linux/arm64/v8
+source ./scripts/lib/rebuild-version-multiarch.sh 11-dev 11-fpm-alpine linux/amd64,linux/arm64/v8
+source ./scripts/lib/rebuild-version-multiarch.sh 12 12.0.0-rc1-fpm-alpine linux/amd64,linux/arm64/v8
+source ./scripts/lib/rebuild-version-multiarch.sh 12-dev 12.0.0-rc1-fpm-alpine linux/amd64,linux/arm64/v8
