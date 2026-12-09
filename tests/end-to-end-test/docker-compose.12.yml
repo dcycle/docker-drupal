@@ -1,0 +1,5 @@
+---
+
+services:
+  drupal:
+    image: test-drupal-12
