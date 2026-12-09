@@ -9,53 +9,6 @@ on:
 
 jobs:
   # ---------------------------------------------------------------------------
-  # Drupal 10 Build and Test
-  # ---------------------------------------------------------------------------
-  drupal10:
-    name: Drupal 10
-    runs-on: ubuntu-latest
-
-    steps:
-      # Check out the repository.
-      - name: Check out repository
-        uses: actions/checkout@v5
-
-      # Pull the official Drupal 10 base image.
-      - name: Pull Drupal 10 base image
-        run: |
-          echo "=================================================="
-          echo "Pulling Drupal 10 base image..."
-          echo "=================================================="
-          docker pull drupal:10-php8.1-fpm-alpine
-
-      # Build the production Docker image.
-      - name: Build Drupal 10 image
-        run: |
-          echo "=================================================="
-          echo "Building Dockerfile-10-fpm-alpine..."
-          echo "=================================================="
-          docker build -f Dockerfile-10-fpm-alpine -t test-drupal-10-fpm-alpine .
-
-      # Build the development Docker image.
-      - name: Build Drupal 10 development image
-        run: |
-          echo "=================================================="
-          echo "Building Dockerfile-10-fpm-alpine-dev..."
-          echo "=================================================="
-          docker build -f Dockerfile-10-fpm-alpine-dev -t test-drupal-10-fpm-alpine-dev .
-
-      # Execute the Drupal 10 test suite.
-      - name: Run Drupal 10 tests
-        run: |
-          echo "=================================================="
-          echo "Running Drupal 10 tests..."
-          echo "=================================================="
-          ./scripts/lib/test.sh 10-fpm-alpine
-          echo "=================================================="
-          echo "Drupal 10 tests completed successfully."
-          echo "=================================================="
-
-  # ---------------------------------------------------------------------------
   # Drupal 11 Build and Test
   # ---------------------------------------------------------------------------
   drupal11:
@@ -106,7 +59,7 @@ jobs:
   # Drupal 12 Build and Test
   # ---------------------------------------------------------------------------
   drupal12-beta2:
-    name: Drupal 12-beta2
+    name: Drupal 12
     runs-on: ubuntu-latest
 
     steps:
@@ -114,29 +67,29 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v5
 
-      # Pull the official Drupal 12 beta2 base image.
-      - name: Pull Drupal 12 beta2 base image
+      # Pull the official Drupal 12 base image.
+      - name: Pull Drupal 12 base image
         run: |
           echo "=================================================="
-          echo "Pulling Drupal 12 beta2 base image..."
+          echo "Pulling Drupal 12 base image..."
           echo "=================================================="
-          docker pull drupal:12.0.0-beta2-php8.5-fpm-alpine
+          docker pull drupal:12.0.0-rc1-php8.5-fpm-alpine3.24
 
       # Build the production Docker image.
-      - name: Build Drupal 12.0.0-beta2-php8.5-fpm-alpine image
+      - name: Build Drupal 12 image
         run: |
           echo "=================================================="
-          echo "Building Dockerfile-12.0.0-beta2-php8.5-fpm-alpine..."
+          echo "Building Dockerfile-12..."
           echo "=================================================="
-          docker build -f Dockerfile-12.0.0-beta2-php8.5-fpm-alpine -t test-drupal-12.0.0-beta2-php8.5-fpm-alpine .
+          docker build -f Dockerfile-12 -t test-drupal-12 .
 
       # Build the development Docker image.
-      - name: Build Drupal 12.0.0-beta2-php8.5-fpm-alpine development image
+      - name: Build Drupal 12 development image
         run: |
           echo "=================================================="
-          echo "Building Dockerfile-12.0.0-beta2-php8.5-fpm-alpine-dev..."
+          echo "Building Dockerfile-12-dev..."
           echo "=================================================="
-          docker build -f Dockerfile-12.0.0-beta2-php8.5-fpm-alpine-dev -t test-drupal-12.0.0-beta2-php8.5-fpm-alpine-dev .
+          docker build -f Dockerfile-12 -t test-drupal-12-dev .
 
       # Execute the Drupal 12 test suite.
       - name: Run Drupal 12 tests
@@ -144,7 +97,7 @@ jobs:
           echo "=================================================="
           echo "Running Drupal 12 tests..."
           echo "=================================================="
-          ./scripts/lib/test.sh 12.0.0-beta2-php8.5-fpm-alpine
+          ./scripts/lib/test.sh 12
           echo "=================================================="
           echo "Drupal 12 tests completed successfully."
           echo "=================================================="
