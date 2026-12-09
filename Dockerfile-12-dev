@@ -2,7 +2,7 @@ FROM drupal:12.0.0-rc1-php8.5-fpm-alpine3.24
 
 COPY docker-resources /docker-resources
 RUN apk add --no-cache bash && \
-  cd /docker-resources/12-beta2-fpm-alpine-dev && \
+  cd /docker-resources/12-dev && \
   ./build.sh && \
   rm -rf /docker-resources
 
