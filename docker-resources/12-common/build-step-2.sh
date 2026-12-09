@@ -21,5 +21,5 @@ ln -s /var/www/html/vendor/bin/drush /bin/drush
 drush --version
 drush status
 
-echo "===> (12) All done installing Drupal 12.0.0-beta2"
-/docker-resources/tools/check-integrity.sh "Drupal 12.0.0-beta2"
+echo "===> (12) All done installing Drupal 12"
+/docker-resources/tools/check-integrity.sh "Drupal 12"

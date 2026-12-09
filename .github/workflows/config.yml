@@ -1,103 +1,17 @@
-name: Run Tests
+name: Build and Test
 
-# Trigger the workflow on every push and pull request.
 on:
   push:
-    branches:
-      - '**'
   pull_request:
 
 jobs:
-  # ---------------------------------------------------------------------------
-  # Drupal 11 Build and Test
-  # ---------------------------------------------------------------------------
-  drupal11:
-    name: Drupal 11
+  build:
+    name: Build
     runs-on: ubuntu-latest
 
     steps:
-      # Check out the repository.
-      - name: Check out repository
-        uses: actions/checkout@v5
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      # Pull the official Drupal 11 base image.
-      - name: Pull Drupal 11 base image
-        run: |
-          echo "=================================================="
-          echo "Pulling Drupal 11 base image..."
-          echo "=================================================="
-          docker pull drupal:11-fpm-alpine
-
-      # Build the production Docker image.
-      - name: Build Drupal 11 image
-        run: |
-          echo "=================================================="
-          echo "Building Dockerfile-11..."
-          echo "=================================================="
-          docker build -f Dockerfile-11 -t test-drupal-11 .
-
-      # Build the development Docker image.
-      - name: Build Drupal 11 development image
-        run: |
-          echo "=================================================="
-          echo "Building Dockerfile-11-dev..."
-          echo "=================================================="
-          docker build -f Dockerfile-11-dev -t test-drupal-11-dev .
-
-      # Execute the Drupal 11 test suite.
-      - name: Run Drupal 11 tests
-        run: |
-          echo "=================================================="
-          echo "Running Drupal 11 tests..."
-          echo "=================================================="
-          ./scripts/lib/test.sh 11
-          echo "=================================================="
-          echo "Drupal 11 tests completed successfully."
-          echo "=================================================="
-
-  # ---------------------------------------------------------------------------
-  # Drupal 12 Build and Test
-  # ---------------------------------------------------------------------------
-  drupal12-beta2:
-    name: Drupal 12
-    runs-on: ubuntu-latest
-
-    steps:
-      # Check out the repository.
-      - name: Check out repository
-        uses: actions/checkout@v5
-
-      # Pull the official Drupal 12 base image.
-      - name: Pull Drupal 12 base image
-        run: |
-          echo "=================================================="
-          echo "Pulling Drupal 12 base image..."
-          echo "=================================================="
-          docker pull drupal:12.0.0-rc1-php8.5-fpm-alpine3.24
-
-      # Build the production Docker image.
-      - name: Build Drupal 12 image
-        run: |
-          echo "=================================================="
-          echo "Building Dockerfile-12..."
-          echo "=================================================="
-          docker build -f Dockerfile-12 -t test-drupal-12 .
-
-      # Build the development Docker image.
-      - name: Build Drupal 12 development image
-        run: |
-          echo "=================================================="
-          echo "Building Dockerfile-12-dev..."
-          echo "=================================================="
-          docker build -f Dockerfile-12 -t test-drupal-12-dev .
-
-      # Execute the Drupal 12 test suite.
-      - name: Run Drupal 12 tests
-        run: |
-          echo "=================================================="
-          echo "Running Drupal 12 tests..."
-          echo "=================================================="
-          ./scripts/lib/test.sh 12
-          echo "=================================================="
-          echo "Drupal 12 tests completed successfully."
-          echo "=================================================="
+      - name: Run Tests
+        run: ./test.sh

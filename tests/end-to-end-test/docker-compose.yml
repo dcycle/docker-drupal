@@ -1,6 +1,4 @@
 ---
-version: '3'
-
 services:
   drupal:
     # An image is necessary to use docker compose without specifying
