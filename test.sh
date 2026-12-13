@@ -4,7 +4,7 @@
 #
 set -e
 
-docker pull drupal:12.0.0-rc1-fpm-alpine
+docker pull drupal:12-fpm-alpine
 docker pull drupal:11-fpm-alpine
 
 echo "Testing Dockerfile-11"
