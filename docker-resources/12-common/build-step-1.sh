@@ -5,7 +5,7 @@
 set -e
 
 mkdir -p /composer-file
-cp /docker-resources/10-common/composer.json /composer-file/composer.json
+cp /docker-resources/12-common/composer.json /composer-file/composer.json
 rm /var/www/html
 rm -rf /opt/drupal
 mkdir /var/www/html
