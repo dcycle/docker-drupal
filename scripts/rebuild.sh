@@ -38,5 +38,5 @@ docker login -u"$DOCKERHUBUSER" -p"$DOCKERHUBPASS"
 
 source ./scripts/lib/rebuild-version-multiarch.sh 11 11-fpm-alpine linux/amd64,linux/arm64/v8
 source ./scripts/lib/rebuild-version-multiarch.sh 11-dev 11-fpm-alpine linux/amd64,linux/arm64/v8
-source ./scripts/lib/rebuild-version-multiarch.sh 12 12.0.0-rc1-fpm-alpine linux/amd64,linux/arm64/v8
-source ./scripts/lib/rebuild-version-multiarch.sh 12-dev 12.0.0-rc1-fpm-alpine linux/amd64,linux/arm64/v8
+source ./scripts/lib/rebuild-version-multiarch.sh 12 12-fpm-alpine linux/amd64,linux/arm64/v8
+source ./scripts/lib/rebuild-version-multiarch.sh 12-dev 12-fpm-alpine linux/amd64,linux/arm64/v8
